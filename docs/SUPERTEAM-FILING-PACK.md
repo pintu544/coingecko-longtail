@@ -11,12 +11,12 @@ DO NOT FILE without Pintu go.
 ## Filing fields (draft)
 - Title: LongTail Risk Radar — Solana liquidity risk, scored live
 - One-liner: Trending + new Solana pools scored 0–100 for liquidity risk with explained factors, reserve-depth-by-age cohorts, alerts and a copyable Markdown report.
-- CoinGecko API role: GeckoTerminal public API (CoinGecko team) by default; key-ready CoinGecko Onchain Pro API (Analyst key in Data settings, sessionStorage + header only). SAMPLE fixture labelled on fetch failure.
+- CoinGecko API role: GeckoTerminal public API (CoinGecko team) by default; CoinGecko Onchain Pro API with hackathon Analyst key verified 12 Dec 2026 (HTTP 200, 20 trending Solana pools; key in Doppler server-side, never frontend/repo; in-app via Data settings sessionStorage + header only). SAMPLE fixture labelled on fetch failure.
 - Solana role: Solana mainnet DEX pools/mints/reserves are the unit of analysis.
 - Honesty: heuristic untested weights, not predictions/financial advice; cohort is trending+new snapshot with selection bias disclosed; turnover alert is reserve-stress proxy.
 - Tests: 8/8 node --test.
 
 ## Before filing
-1. Pintu: check email for CoinGecko Analyst key; verify Pro mode in app Data settings (key never in chat; Doppler COINGECKO_API_KEY if server verify wanted).
+1. DONE 12 Dec: Analyst key from email stored in Doppler COINGECKO_API_KEY, Pro Onchain verified HTTP 200. Superteam submission already filed; edit description to state Analyst key verified if editing.
 2. Upload voiced demo to YouTube (public), verify plays logged-out.
 3. File on Superteam Earn, test every submitted link, screenshot confirmation.

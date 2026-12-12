@@ -3,7 +3,7 @@ Solana liquidity-risk dashboard for CoinGecko API x Superteam Long Tail (Analyti
 ## What
 Trending + new Solana pools scored 0-100 for liquidity risk (reserve depth, turnover, FDV/reserve, age, buy/sell imbalance, price extremity), reserve-depth-by-age cohorts, alert feed (thin reserve, extreme move, high 1h turnover proxy), watchlist, pool detail with factor breakdown, copyable Markdown report with headline insight.
 ## CoinGecko API role
-Default live source: GeckoTerminal public API (CoinGecko team) `/networks/solana/trending_pools` + `new_pools`. Key-ready: paste CoinGecko Analyst/Pro key in Data settings (sessionStorage only, header only) to switch to CoinGecko Onchain `pro-api.coingecko.com/api/v3/onchain/networks/solana/...` same paths. SAMPLE fixture labelled everywhere if fetch fails.
+Default live source: GeckoTerminal public API (CoinGecko team) `/networks/solana/trending_pools` + `new_pools`. Analyst key verified 12 Dec 2026: CoinGecko Onchain Pro `pro-api.coingecko.com/api/v3/onchain/networks/solana/trending_pools` returned HTTP 200 (20 pools) with the hackathon Analyst key, stored server-side in Doppler (`COINGECKO_API_KEY`) — never in frontend or repo. In the app, paste the key in Data settings (sessionStorage only, header only) to switch to CoinGecko Onchain, same paths. SAMPLE fixture labelled everywhere if fetch fails.
 ## Solana role
 Solana mainnet DEX pools, mints and reserves are the unit of analysis.
 ## Honesty
