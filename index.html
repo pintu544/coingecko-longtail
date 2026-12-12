@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Screen liquidity risk across trending and new Solana pools.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.geckoterminal.com https://pro-api.coingecko.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>LongTail Risk Radar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main" aria-label="LongTail Radar dashboard">
+        <span class="brand-mark" aria-hidden="true"></span><span>LongTail <span class="brand-light">Radar</span></span>
+      </a>
+      <nav aria-label="Dashboard">
+        <a href="#pools">Pools</a>
+        <a href="#cohorts">Cohorts</a>
+        <a href="#alerts">Alerts</a>
+      </nav>
+      <button class="button settings-button" id="open-settings" type="button"><span class="icon settings-icon" aria-hidden="true"></span>Data settings</button>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="overview" aria-labelledby="page-title">
+      <div class="intro">
+        <div>
+          <h1 id="page-title">LongTail Risk Radar</h1>
+          <p>Liquidity risk across Solana’s trending and newly launched pools.</p>
+        </div>
+        <div class="snapshot-actions">
+          <button class="button" id="refresh" type="button"><span class="icon refresh-icon" aria-hidden="true"></span><span id="refresh-label">Refresh</span></button>
+          <button class="button button-primary" id="copy-snapshot" type="button" disabled><span class="icon copy-icon" aria-hidden="true"></span>Copy report</button>
+        </div>
+      </div>
+      <div class="source-line" role="status">
+        <span id="mode" class="source-chip"><span class="status-dot" aria-hidden="true"></span><span id="mode-label">Loading</span></span>
+        <span id="source-text">Connecting to GeckoTerminal</span>
+        <time id="snapshot-time" hidden></time>
+      </div>
+      <noscript><p class="empty">Enable JavaScript to load snapshots and calculate risk.</p></noscript>
+
+      <dl class="metrics" aria-label="Snapshot overview">
+        <div><dt>Pools tracked</dt><dd id="metric-pools">—</dd><dd class="metric-note" id="metric-feeds">Trending + new</dd></div>
+        <div><dt>High risk</dt><dd id="metric-high" class="tone-high">—</dd><dd class="metric-note" id="metric-risk-note">Score 70 and above</dd></div>
+        <div><dt>Median reserve</dt><dd id="metric-reserve">—</dd><dd class="metric-note">Across reported reserves</dd></div>
+        <div><dt>Active alerts</dt><dd id="metric-alerts" class="tone-elevated">—</dd><dd class="metric-note" id="metric-alert-note">Signals in this snapshot</dd></div>
+      </dl>
+    </section>
+    <div class="dashboard">
+      <section id="pools" class="panel pool-panel" aria-labelledby="pool-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="pool-title">Pool explorer</h2>
+            <p id="market-subtitle">Screen the Solana snapshot</p><p id="headline-insight" class="side-note"></p>
+          </div>
+          <div class="switcher" role="group" aria-label="Pool view">
+            <button type="button" id="all-pools" aria-pressed="true">All pools</button>
+            <button type="button" id="watchlist" aria-pressed="false">Watchlist <span id="watch-count">0</span></button>
+          </div>
+        </div>
+        <div class="filters">
+          <label class="search-field">
+            <span class="sr-only">Search pools</span><span class="icon search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" placeholder="Search token, DEX, address" autocomplete="off">
+          </label>
+          <label><span class="sr-only">Feed</span>
+            <select id="feed-filter">
+              <option value="">All feeds</option><option>Trending</option><option>New</option>
+            </select>
+          </label>
+          <label><span class="sr-only">Risk level</span>
+            <select id="risk-filter">
+              <option value="">All risk levels</option><option>High</option><option>Elevated</option><option>Low</option><option>Unrated</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="pool-caption">
+          <table>
+            <caption id="pool-caption" class="sr-only">Solana pools and risk metrics</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pool / DEX</th>
+                <th scope="col" class="num" aria-sort="descending"><button type="button" data-sort="score" aria-description="Sortable">Risk<span class="sort-icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num"><button type="button" data-sort="reserve" aria-description="Sortable">Reserve<span class="sort-icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num"><button type="button" data-sort="volume24h" aria-description="Sortable">Vol 24h<span class="sort-icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num"><button type="button" data-sort="change24h" aria-description="Sortable">24h %<span class="sort-icon" aria-hidden="true"></span></button></th>
+                <th scope="col" class="num"><button type="button" data-sort="ageHours" aria-description="Sortable">Age<span class="sort-icon" aria-hidden="true"></span></button></th>
+                <th scope="col"><span class="sr-only">Watch</span></th>
+              </tr>
+            </thead>
+            <tbody id="pool-rows"></tbody>
+          </table>
+        </div>
+        <p id="table-empty" class="empty">Loading Solana pools…</p>
+        <div class="panel-foot">
+          <span id="row-count" role="status">Waiting for snapshot</span>
+          <a href="#methodology">How risk is scored</a>
+        </div>
+      </section>
+      <div class="sidebar">
+        <section id="cohorts" class="panel side-panel" aria-labelledby="cohort-title">
+          <div class="side-heading">
+            <h2 id="cohort-title">Reserve depth by pool age</h2>
+            <span class="small-tag" id="cohort-badge">Snapshot</span>
+          </div>
+          <p class="side-subtitle">Share with reserves above $10k, by pool age.</p>
+          <ul id="cohort-bars" class="cohort-bars"></ul>
+          <p id="cohort-note" class="side-note">Trending + new snapshot. Older buckets favor pools still visible in these feeds.</p>
+        </section>
+        <section id="alerts" class="panel side-panel alerts-panel" aria-labelledby="alert-title">
+          <div class="side-heading">
+            <h2 id="alert-title">Alert feed</h2>
+            <span class="small-tag" id="alert-count">—</span>
+          </div>
+          <p class="side-subtitle">Thin reserves, extreme moves and high turnover.</p>
+          <ul id="alert-list" class="alert-list" tabindex="0" aria-label="Snapshot alerts"></ul>
+          <p id="alert-empty" class="side-note">Waiting for snapshot.</p>
+        </section>
+      </div>
+    </div>
+    <footer id="methodology" class="methodology">
+      <details>
+        <summary>Methodology and data limits</summary>
+        <div class="methodology-body">
+          <p>Risk is a 0–100 pool-level heuristic. Scores 70 and above are High, 40–69 are Elevated, and below 40 are Low. With a known reserve and at least 50 of 100 factor weight available, the score rescales the observed points to 100.</p>
+          <ul id="method-factors"></ul>
+          <p>Reserve depth by pool age describes current reserves, grouped by time since pool creation. Each bar uses pools with a known age and reserve. Trending and new pools are a selected snapshot with survivorship and selection bias. They cannot establish historical survival or decay rates across Solana.</p>
+          <p>High 1h turnover is a reserve-stress proxy. Measuring a reserve drop requires historical reserve observations. Alerts describe this snapshot and refresh when you load another one.</p>
+        </div>
+      </details>
+      <div class="footer-line">
+        <span id="footer-source">Solana data via GeckoTerminal</span>
+        <span>Trending + new snapshot · Not financial advice</span>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="settings" class="settings-dialog" aria-labelledby="settings-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="settings-title">Data settings</h1>
+      <form method="dialog"><button class="button" type="submit">Close</button></form>
+    </div>
+    <form id="key-form" class="dialog-body" autocomplete="off">
+      <p>GeckoTerminal is the default live source. Use a CoinGecko Pro Analyst key to switch to CoinGecko Onchain.</p>
+      <label for="pro-key">CoinGecko Pro key</label>
+      <input id="pro-key" type="password" placeholder="Paste your Analyst key" autocomplete="off" spellcheck="false" autofocus required>
+      <p id="key-state" class="side-note"></p>
+      <p class="side-note">The key is stored in this tab’s sessionStorage and sent directly to CoinGecko.</p>
+      <div class="dialog-actions">
+        <button type="button" class="button" id="use-public">Use GeckoTerminal</button>
+        <button type="submit" class="button button-primary">Use CoinGecko Pro</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="pool-detail" class="detail-dialog" aria-labelledby="detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="detail-title">Pool details</h1>
+      <form method="dialog"><button class="button" type="submit" autofocus>Close</button></form>
+    </div>
+    <div id="detail-content" class="dialog-body"></div>
+  </dialog>
+  <dialog id="report-dialog" class="settings-dialog" aria-labelledby="report-title">
+    <div class="dialog-header">
+      <h1 id="report-title">Markdown report</h1>
+      <form method="dialog"><button class="button" type="submit">Close</button></form>
+    </div>
+    <div class="dialog-body">
+      <label for="report-text">Clipboard unavailable. Select and copy the report below.</label>
+      <textarea id="report-text" rows="12" readonly autofocus></textarea>
+    </div>
+  </dialog>
+  <div id="notification" class="notification" role="status"></div>
+</body>
+</html>
