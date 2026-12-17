@@ -6,7 +6,7 @@ DO NOT FILE without owner approval.
 - Live: https://coingecko-longtail.vercel.app (200, title LongTail Risk Radar, app.js 200, GeckoTerminal feed 200)
 - Repo: https://github.com/pintu544/coingecko-longtail (public, description/homepage/6 topics)
 - Demo: docs/longtail-demo-voiced.mp4 (71s, voiced slide demo, ElevenLabs Sarah) — needs YouTube upload before filing
-- Superteam profile: https://superteam.fun/earn/t/pintu544
+- Superteam profile: the maintainer Superteam profile
 
 ## Filing fields (draft)
 - Title: LongTail Risk Radar — Solana liquidity risk, scored live
