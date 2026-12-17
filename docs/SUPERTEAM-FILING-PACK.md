@@ -1,6 +1,6 @@
 # Superteam filing pack — LongTail Risk Radar
 Due 15 Dec 2026 23:59 UTC (16 Dec 05:29 IST). Track: Analytics, Data & Media.
-DO NOT FILE without Pintu go.
+DO NOT FILE without owner approval.
 
 ## Links (verified 12 Dec night)
 - Live: https://coingecko-longtail.vercel.app (200, title LongTail Risk Radar, app.js 200, GeckoTerminal feed 200)
